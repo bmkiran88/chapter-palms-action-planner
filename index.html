@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BNI Region PALMS Action Planner</title>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<style>
+:root,[data-theme="light"]{--text-xs:clamp(.75rem,.7rem + .25vw,.875rem);--text-sm:clamp(.875rem,.8rem + .35vw,1rem);--text-base:clamp(1rem,.95rem + .25vw,1.125rem);--text-lg:clamp(1.125rem,1rem + .75vw,1.5rem);--text-xl:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-12:3rem;--space-16:4rem;--radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-surface-offset:#f3f0ec;--color-border:#d4d1ca;--color-divider:#dcd9d5;--color-text:#28251d;--color-text-muted:#7a7974;--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-success:#437a22;--color-warning:#da7101;--color-error:#a13544;--shadow-sm:0 1px 2px rgba(0,0,0,.06);--shadow-md:0 4px 12px rgba(0,0,0,.08);--font-body:'Satoshi','Inter',sans-serif}
+[data-theme="dark"]{--color-bg:#171614;--color-surface:#1c1b19;--color-surface-2:#201f1d;--color-surface-offset:#22211f;--color-border:#393836;--color-divider:#262523;--color-text:#cdccca;--color-text-muted:#979590;--color-primary:#4f98a3;--color-primary-hover:#227f8b;--color-success:#6daa45;--color-warning:#fdab43;--color-error:#dd6974;--shadow-sm:0 1px 2px rgba(0,0,0,.2);--shadow-md:0 4px 12px rgba(0,0,0,.3)}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}body{margin:0;min-height:100vh;font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)}button,input,select{font:inherit}a{color:var(--color-primary)}.wrap{max-width:1200px;margin:auto;padding:var(--space-6)}.topbar{display:flex;justify-content:space-between;gap:var(--space-4);align-items:flex-start;margin-bottom:var(--space-8)}.brand{max-width:760px}.eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .8rem;border-radius:999px;background:color-mix(in srgb, var(--color-primary) 10%, transparent);color:var(--color-primary);font-size:var(--text-xs);margin-bottom:var(--space-3)}h1{font-size:var(--text-xl);line-height:1.1;margin:0 0 .5rem}h2{font-size:var(--text-lg);line-height:1.15;margin:0 0 var(--space-4)}p{margin:.2rem 0 0}.muted{color:var(--color-text-muted)}.actions{display:flex;gap:var(--space-3);flex-wrap:wrap}.btn{min-height:44px;border:none;border-radius:999px;padding:.85rem 1.1rem;cursor:pointer;background:var(--color-primary);color:#fff;box-shadow:var(--shadow-sm);transition:.18s ease}.btn:hover{background:var(--color-primary-hover)}.btn.secondary{background:transparent;color:var(--color-text);border:1px solid var(--color-border)}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:var(--space-6)}@media (max-width:960px){.layout{grid-template-columns:1fr}.topbar{flex-direction:column}}.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);padding:var(--space-6);box-shadow:var(--shadow-md)}.stack{display:grid;gap:var(--space-4)}.field{display:grid;gap:.45rem}.label{font-size:var(--text-sm);font-weight:700}.dropzone{display:grid;gap:var(--space-3);padding:var(--space-5);border:2px dashed var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-2)}.dropzone.active{border-color:var(--color-primary);background:color-mix(in srgb, var(--color-primary) 6%, var(--color-surface-2))}.spec{font-size:var(--text-sm);padding:var(--space-4);background:var(--color-surface-offset);border:1px solid var(--color-border);border-radius:var(--radius-md)}.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-4)}@media (max-width:640px){.grid2{grid-template-columns:1fr}}.stat{padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-2)}.stat .n{font-size:var(--text-xl);font-weight:700;line-height:1}.legend{display:grid;gap:var(--space-3)}.legend-item{display:grid;grid-template-columns:auto 1fr;gap:var(--space-3);align-items:start;padding:var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-2)}.dot{width:12px;height:12px;border-radius:999px;margin-top:.4rem}.red{background:#e05a5a}.orange{background:#e59631}.yellow{background:#d4b12b}.blue{background:#5398e3}.green{background:#4ca85a}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-4)}.status{font-size:var(--text-sm);color:var(--color-text-muted)}.tablewrap{overflow:auto;border:1px solid var(--color-border);border-radius:var(--radius-lg)}table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}th,td{padding:.8rem;border-bottom:1px solid var(--color-divider);text-align:left;vertical-align:top}th{position:sticky;top:0;background:var(--color-surface-offset);z-index:1}.pill{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.3rem .7rem;font-size:var(--text-xs);border:1px solid var(--color-border);white-space:nowrap}.danger{color:var(--color-error)}.success{color:var(--color-success)}.warning{color:var(--color-warning)}.foot{margin-top:var(--space-6);font-size:var(--text-sm);color:var(--color-text-muted)}.hidden{display:none!important}.split{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}@media (max-width:900px){.split{grid-template-columns:1fr}}details{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);background:var(--color-surface-2)}summary{cursor:pointer;font-weight:700}.badge{font-size:var(--text-xs);padding:.2rem .5rem;border-radius:999px;background:color-mix(in srgb, var(--color-primary) 12%, transparent);color:var(--color-primary)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="eyebrow">Regional self-service chapter tool</div>
+      <h1>BNI Region PALMS Action Planner</h1>
+      <p class="muted">Any chapter in the region can upload PALMS and Length of Membership files, review the analysis, and download a standard master Excel file with individual member action plans.</p>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="themeBtn" aria-label="Toggle theme">Theme</button>
+      <button class="btn secondary" id="sampleBtn">Load sample data</button>
+    </div>
+  </header>
+
+  <section class="layout">
+    <div class="card stack">
+      <h2>Upload files</h2>
+      <div class="field">
+        <label class="label" for="chapterName">Chapter name for export file</label>
+        <input id="chapterName" placeholder="Example: BNI Optimus" style="min-height:44px;padding:.8rem 1rem;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface-2);color:var(--color-text)">
+      </div>
+      <div class="split">
+        <div class="field">
+          <label class="label" for="palmsFile">PALMS file without headers</label>
+          <div class="dropzone" data-dropzone="palms">
+            <input id="palmsFile" type="file" accept=".xlsx,.xls,.csv">
+            <div class="muted">Expected 16 columns in this order.</div>
+            <div class="spec code">First Name, Last Name, P, A, L, M, S, RGI, RGO, RRI, RRO, V, 1-2-1, TYFCB, CEU, T</div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="lomFile">LOM file without headers</label>
+          <div class="dropzone" data-dropzone="lom">
+            <input id="lomFile" type="file" accept=".xlsx,.xls,.csv">
+            <div class="muted">Expected 7 columns in this order.</div>
+            <div class="spec code">Chapter Name, First Name, Last Name, Cumulative Length, Cumulative Start Date, Recent Length, Recent Start date</div>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="analyzeBtn">Analyze chapter</button>
+        <button class="btn secondary" id="downloadBtn" disabled>Download master Excel</button>
+      </div>
+      <div id="status" class="status">Waiting for both files.</div>
+      <details>
+        <summary>Validation rules</summary>
+        <div class="stack" style="margin-top:1rem">
+          <div>Rows named <span class="code">Visitors</span>, <span class="code">BNI</span>, and <span class="code">Total</span> are excluded automatically.</div>
+          <div>Name matching is case-insensitive and trimmed, so chapters with uppercase or mixed-case names still work.</div>
+          <div>If a member is missing from LOM, the app assumes 24 months tenure and places them in Established.</div>
+        </div>
+      </details>
+    </div>
+
+    <aside class="card stack">
+      <h2>Category logic</h2>
+      <div class="legend">
+        <div class="legend-item"><span class="dot red"></span><div><strong>Immediate Attention</strong><br><span class="muted">Attendance below 50% and at least 3 weak areas.</span></div></div>
+        <div class="legend-item"><span class="dot orange"></span><div><strong>Needs Support</strong><br><span class="muted">At least 3 weak areas but not in the red bucket.</span></div></div>
+        <div class="legend-item"><span class="dot yellow"></span><div><strong>Struggling</strong><br><span class="muted">Exactly 2 weak areas.</span></div></div>
+        <div class="legend-item"><span class="dot blue"></span><div><strong>On Track</strong><br><span class="muted">Stable members with room to improve.</span></div></div>
+        <div class="legend-item"><span class="dot green"></span><div><strong>Performing Well</strong><br><span class="muted">At most 1 weak area and attendance of at least 80%.</span></div></div>
+      </div>
+      <div class="spec">
+        <strong>Tenure groups</strong><br>
+        New = 0–6 months, Growing = 7–18 months, Established = more than 18 months.
+      </div>
+    </aside>
+  </section>
+
+  <section class="card stack" style="margin-top:1.5rem">
+    <div class="toolbar">
+      <h2 style="margin:0">Chapter summary</h2>
+      <div><span class="badge" id="processedBadge">No data processed</span></div>
+    </div>
+    <div class="grid2" id="summaryCards">
+      <div class="stat"><div class="muted">Immediate Attention</div><div class="n">0</div></div>
+      <div class="stat"><div class="muted">Needs Support</div><div class="n">0</div></div>
+      <div class="stat"><div class="muted">Struggling</div><div class="n">0</div></div>
+      <div class="stat"><div class="muted">On Track</div><div class="n">0</div></div>
+      <div class="stat"><div class="muted">Performing Well</div><div class="n">0</div></div>
+      <div class="stat"><div class="muted">Valid Members</div><div class="n">0</div></div>
+    </div>
+  </section>
+
+  <section class="card stack" style="margin-top:1.5rem">
+    <div class="toolbar">
+      <h2 style="margin:0">Preview table</h2>
+      <div class="status">First 20 processed members for quick review before export.</div>
+    </div>
+    <div class="tablewrap">
+      <table id="previewTable">
+        <thead>
+          <tr>
+            <th>Member</th>
+            <th>Tenure</th>
+            <th>Attendance</th>
+            <th>Category</th>
+            <th>Strengths</th>
+            <th>Concerns</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="foot">This app processes files locally in the browser. No uploaded chapter data is stored on a server.</p>
+</div>
+<script>
+const state={theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',rows:[],workbook:null};
+document.documentElement.setAttribute('data-theme',state.theme);
+document.getElementById('themeBtn').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',state.theme)});
+const PALMS_HEADERS=['First Name','Last Name','P','A','L','M','S','RGI','RGO','RRI','RRO','V','1-2-1','TYFCB','CEU','T'];
+const LOM_HEADERS=['Chapter Name','First Name','Last Name','Cumulative Length','Cumulative Start Date','Recent Length','Recent Start date'];
+const CATEGORY_ORDER={'Immediate Attention':0,'Needs Support':1,'Struggling':2,'On Track':3,'Performing Well':4};
+const SAMPLE={palms:[['Drishti','Bathija',52,2,0,0,3,14,12,74,35,1,38,60120,0,0],['Mary','Densiny',10,1,0,0,0,5,4,3,1,1,9,25000,0,1],['Karthik','DS',6,9,0,0,0,0,0,1,0,0,2,0,0,0],['Panem','Prabhakar',20,7,0,0,0,1,0,2,0,0,5,0,0,0],['Akash','Prasad',45,3,0,0,4,10,14,19,8,2,22,500000,5,2],['Visitors','',0,0,0,0,0,0,0,0,0,0,0,0,0,0],['Total','',0,0,0,0,0,0,0,0,0,0,0,0,0,0]],lom:[['BNI Optimus','Drishti','Bathija','3 years (0 months)','2023-06-01','3 years (0 months)','2023-06-01'],['BNI Optimus','Mary','Densiny','0 years (5 months)','2026-01-01','0 years (5 months)','2026-01-01'],['BNI Optimus','Karthik','DS','0 years (4 months)','2026-02-01','0 years (4 months)','2026-02-01'],['BNI Optimus','Panem','Prabhakar','0 years (3 months)','2026-03-01','0 years (3 months)','2026-03-01'],['BNI Optimus','Akash','Prasad','2 years (0 months)','2024-06-01','2 years (0 months)','2024-06-01']]};
+function normalizeName(v){return String(v??'').trim().toLowerCase().replace(/\s+/g,' ')}
+function parseMonths(s){s=String(s||'');const y=(s.match(/(\d+)\s*year/i)||[])[1]||0;const m=(s.match(/(\d+)\s*month/i)||[])[1]||0;return (+y)*12+(+m)}
+function tenureGroup(m){if(m<=6)return 'New'; if(m<=18)return 'Growing'; return 'Established'}
+function safeNum(v){const n=Number(v);return Number.isFinite(n)?n:0}
+function aoaToObjects(rows,headers){return rows.filter(r=>Array.isArray(r)&&r.some(v=>String(v??'').trim()!=='')).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??''])))}
+async function readSheet(file){const buf=await file.arrayBuffer();const wb=XLSX.read(buf,{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{header:1,defval:''})}
+function validateRows(rows,expectedCols,label){if(!rows.length)throw new Error(`${label} file is empty.`);const firstData=rows.find(r=>Array.isArray(r)&&r.some(v=>String(v??'').trim()!==''));if(!firstData)throw new Error(`${label} file has no usable rows.`);if(firstData.length!==expectedCols)throw new Error(`${label} file has ${firstData.length} columns. Expected ${expectedCols}. Upload the file without headers and in the correct order.`)}
+function computeWeakAreas(r){let weak=0; if(r['Attendance %']<70)weak++; if((r.RGI + (r.RGO*1.5))<3)weak++; if(r.TYFCB<1000)weak++; if((r.V + (r['1-2-1']*.5) + (r.T*2) + (r.CEU*.5))<5)weak++; return weak}
+function classify(r){const weak=computeWeakAreas(r);if(r['Attendance %']<50&&weak>=3)return ['Immediate Attention','🔴'];if(weak>=3)return ['Needs Support','🟠'];if(weak===2)return ['Struggling','🟡'];if(weak<=1&&r['Attendance %']>=80)return ['Performing Well','🟢'];return ['On Track','🔵']}
+function strengths(r){const s=[];if(r['Attendance %']>=85)s.push(`Attendance ${Math.round(r['Attendance %'])}%`);if(r.RGI>=10)s.push(`RGI:${r.RGI}`);if(r.RGO>=10)s.push(`RGO:${r.RGO}`);if(r.TYFCB>=100000)s.push(`TYFCB ₹${Number(r.TYFCB).toLocaleString('en-IN')}`);if(r['1-2-1']>=20)s.push(`121s:${r['1-2-1']}`);if(r.V>=3)s.push(`Visitors:${r.V}`);return s.length?s.join(', '):'Building foundation'}
+function concerns(r){const c=[];if(r['Attendance %']<70)c.push(`Attendance ${Math.round(r['Attendance %'])}%`);if(r.RGI<3)c.push(`Low RGI:${r.RGI}`);if(r.TYFCB<1000)c.push('Low TYFCB');if(r.V===0)c.push('No visitors');if(r['1-2-1']<10)c.push(`Low 121s:${r['1-2-1']}`);if(r.T===0)c.push('No testimonials');return c.length?c.join(', '):'None'}
+function actionPlan(r){const a=[];const softPrefix=r['Tenure Group']==='New'?'Coaching focus: ':r['Tenure Group']==='Growing'?'Development focus: ':'Accountability focus: ';if(r['Attendance %']<70)a.push(`${softPrefix}schedule a DC 1-2-1, identify blockers, and set an 85%+ attendance goal`);if((r.RGI + (r.RGO*1.5))<3)a.push(`${softPrefix}pair with a top referrer, refine the weekly ask, and review referral slips`);if(r.TYFCB<1000)a.push(`${softPrefix}sharpen weekly presentation and identify 3 power partners`);if(r.V===0)a.push(`${softPrefix}set a target of 1 visitor per month and practise invitation scripts`);if(r['1-2-1']<10)a.push(`${softPrefix}schedule 2 targeted 1-2-1s per month with complementary members`);if(r.T===0)a.push(`${softPrefix}encourage one specific testimonial in the next 30 days`);if(r.CEU===0)a.push(`${softPrefix}complete chapter education and BNI learning modules this month`);if(r.RRI>30&&r.RRO<5)a.push(`${softPrefix}review reciprocity because referrals received are high but referrals given outside are low`);if(!a.length){a.push('Recognition focus: use this member as a mentor or buddy for newer members');a.push('Leadership focus: consider for chapter role, visitor hosting, or education spotlight')}return a.join(' | ')}
+function analyzeData(palmsRows,lomRows){validateRows(palmsRows,16,'PALMS');validateRows(lomRows,7,'LOM');const palms=aoaToObjects(palmsRows,PALMS_HEADERS);const lom=aoaToObjects(lomRows,LOM_HEADERS);const tenureMap=new Map(lom.map(r=>[`${normalizeName(r['First Name'])}||${normalizeName(r['Last Name'])}`,parseMonths(r['Recent Length'])]));const filtered=palms.filter(r=>normalizeName(r['Last Name'])!=='' && !['visitors','bni','total'].includes(normalizeName(r['First Name'])));
+const rows=filtered.map(r=>{const total=safeNum(r.P)+safeNum(r.A)+safeNum(r.L)+safeNum(r.M)+safeNum(r.S);const key=`${normalizeName(r['First Name'])}||${normalizeName(r['Last Name'])}`;const tenureMonths=tenureMap.has(key)?tenureMap.get(key):24;const obj={'First Name':String(r['First Name']).trim(),'Last Name':String(r['Last Name']).trim(),'Tenure (Months)':tenureMonths,'Tenure Group':tenureGroup(tenureMonths),P:safeNum(r.P),A:safeNum(r.A),L:safeNum(r.L),M:safeNum(r.M),S:safeNum(r.S),'Attendance %':Math.round((((safeNum(r.P)+safeNum(r.L)+safeNum(r.M))/Math.max(total,1))*100)*10)/10,RGI:safeNum(r.RGI),RGO:safeNum(r.RGO),RRI:safeNum(r.RRI),RRO:safeNum(r.RRO),V:safeNum(r.V),'1-2-1':safeNum(r['1-2-1']),TYFCB:safeNum(r.TYFCB),CEU:safeNum(r.CEU),T:safeNum(r.T)};const [cat,status]=classify(obj);obj.Status=status;obj.Category=cat;obj.Strengths=strengths(obj);obj.Concerns=concerns(obj);obj['Action Plan']=actionPlan(obj);return obj}).sort((a,b)=>CATEGORY_ORDER[a.Category]-CATEGORY_ORDER[b.Category] || a['First Name'].localeCompare(b['First Name']));
+return rows}
+function buildWorkbook(rows,chapterName){const exportName=(chapterName||'Chapter').trim();const wsRows=rows.map(r=>({'First Name':r['First Name'],'Last Name':r['Last Name'],'Tenure (Months)':r['Tenure (Months)'],'Tenure Group':r['Tenure Group'],P:r.P,A:r.A,L:r.L,M:r.M,S:r.S,'Attendance %':r['Attendance %'],RGI:r.RGI,RGO:r.RGO,RRI:r.RRI,RRO:r.RRO,V:r.V,'1-2-1':r['1-2-1'],TYFCB:r.TYFCB,CEU:r.CEU,T:r.T,Status:r.Status,Category:r.Category,Strengths:r.Strengths,Concerns:r.Concerns,'Action Plan':r['Action Plan']}));
+const wb=XLSX.utils.book_new();const ws=XLSX.utils.json_to_sheet(wsRows);XLSX.utils.book_append_sheet(wb,ws,'Member Action Plans');const counts={};rows.forEach(r=>counts[r.Category]=(counts[r.Category]||0)+1);const summary=[{'Metric':'Chapter Name','Value':exportName},{'Metric':'Valid Members','Value':rows.length},{'Metric':'Immediate Attention','Value':counts['Immediate Attention']||0},{'Metric':'Needs Support','Value':counts['Needs Support']||0},{'Metric':'Struggling','Value':counts['Struggling']||0},{'Metric':'On Track','Value':counts['On Track']||0},{'Metric':'Performing Well','Value':counts['Performing Well']||0}];const ws2=XLSX.utils.json_to_sheet(summary);XLSX.utils.book_append_sheet(wb,ws2,'DC Summary Dashboard');const guide=[['Category','Meaning'],['Immediate Attention','Attendance below 50% and at least 3 weak areas'],['Needs Support','At least 3 weak areas'],['Struggling','Exactly 2 weak areas'],['On Track','Stable with some improvement opportunity'],['Performing Well','At most 1 weak area and attendance at least 80%'],[],['Tenure Group','Definition'],['New','0 to 6 months'],['Growing','7 to 18 months'],['Established','More than 18 months']];const ws3=XLSX.utils.aoa_to_sheet(guide);XLSX.utils.book_append_sheet(wb,ws3,'Scoring Guide');return wb}
+function updateSummary(rows){const counts={'Immediate Attention':0,'Needs Support':0,'Struggling':0,'On Track':0,'Performing Well':0};rows.forEach(r=>counts[r.Category]++);const cards=document.querySelectorAll('#summaryCards .stat .n');cards[0].textContent=counts['Immediate Attention'];cards[1].textContent=counts['Needs Support'];cards[2].textContent=counts['Struggling'];cards[3].textContent=counts['On Track'];cards[4].textContent=counts['Performing Well'];cards[5].textContent=rows.length;document.getElementById('processedBadge').textContent=`${rows.length} members processed`}
+function updatePreview(rows){const tbody=document.querySelector('#previewTable tbody');tbody.innerHTML='';rows.slice(0,20).forEach(r=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${r['First Name']} ${r['Last Name']}</td><td>${r['Tenure Group']} (${r['Tenure (Months)']}m)</td><td>${r['Attendance %']}%</td><td><span class="pill">${r.Status} ${r.Category}</span></td><td>${r.Strengths}</td><td>${r.Concerns}</td>`;tbody.appendChild(tr)})}
+function exportWorkbook(){const chapterName=(document.getElementById('chapterName').value||'Chapter').trim().replace(/\s+/g,'_');XLSX.writeFile(state.workbook,`${chapterName}_PALMS_Master_Action_Plan.xlsx`)}
+document.getElementById('downloadBtn').addEventListener('click',exportWorkbook);
+document.getElementById('sampleBtn').addEventListener('click',()=>{document.getElementById('chapterName').value='Sample Chapter';const rows=analyzeData(SAMPLE.palms,SAMPLE.lom);state.rows=rows;state.workbook=buildWorkbook(rows,'Sample Chapter');updateSummary(rows);updatePreview(rows);document.getElementById('downloadBtn').disabled=false;document.getElementById('status').textContent='Sample data loaded successfully. Review the preview and export the workbook.'});
+document.getElementById('analyzeBtn').addEventListener('click',async()=>{const status=document.getElementById('status');const palmsFile=document.getElementById('palmsFile').files[0];const lomFile=document.getElementById('lomFile').files[0];const chapterName=(document.getElementById('chapterName').value||'Chapter').trim();if(!palmsFile||!lomFile){status.innerHTML='<span class="danger">Upload both PALMS and LOM files first.</span>';return}status.textContent='Reading files and generating action plans...';try{const palmsRows=await readSheet(palmsFile);const lomRows=await readSheet(lomFile);const rows=analyzeData(palmsRows,lomRows);state.rows=rows;state.workbook=buildWorkbook(rows,chapterName);updateSummary(rows);updatePreview(rows);document.getElementById('downloadBtn').disabled=false;status.innerHTML=`<span class="success">Analysis complete.</span> ${rows.length} valid members processed.`}catch(err){console.error(err);status.innerHTML=`<span class="danger">${err.message||'Could not analyze the files.'}</span>`}});
+for(const zone of document.querySelectorAll('[data-dropzone]')){const input=zone.querySelector('input');['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('active')}));['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('active')}));zone.addEventListener('drop',e=>{const file=e.dataTransfer.files[0];if(file){input.files=e.dataTransfer.files}})}
+</script>
+</body>
+</html>
